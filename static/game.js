@@ -39,6 +39,7 @@ actionForm.addEventListener('submit', async (event) => {
         },
         body: JSON.stringify({ action })
     });
+    if (checkLogin(response)) return; // Check if the user is logged in, redirect if not
     const result = await response.json();
     dots.remove();
     addEntry(result.narration, 'narrator');
@@ -46,6 +47,14 @@ actionForm.addEventListener('submit', async (event) => {
     playerInput.disabled = false; // Re-enable the player input after the action is processed
 
 })
+
+function checkLogin(response) {
+    if (response.status === 401) {
+        window.location.href = '/login'; // Redirect to login page if not logged in
+        return true; // Indicate that the user is not logged in
+    }
+    return false; // Indicate that the user is logged in
+}
 // The element that displays the story log
 const storyLog = document.getElementById('story-log'); // The element that displays the story log
 function addEntry(text,type) {
@@ -76,6 +85,7 @@ function showWritingDots() {
 // Load the character sheet data from the server and update the UI accordingly
 async function loadCharacterSheet() {
     const response = await fetch(`/api/campaigns/${currentCampaignId}`);
+    if (checkLogin(response)) return; // Check if the user is logged in, redirect if not
     const character = await response.json();
     console.log(character);
 
@@ -108,6 +118,7 @@ async function loadCampaign(id) {
     loadCharacterSheet();
 
     const response = await fetch(`/api/campaigns/${currentCampaignId}/turns`);
+    if (checkLogin(response)) return; // Check if the user is logged in, redirect if not
     const result = await response.json();
     for (const turn of result.turns) {
         if (turn.role === 'user') {
@@ -130,11 +141,8 @@ setupForm.addEventListener('submit', async (event) => {
         },
         body: JSON.stringify(data)
     });
+    if (checkLogin(response)) return; // Check if the user is logged in, redirect if not
     console.log(response.status);
-if (response.status === 401) {
-    window.location.href = '/login'; // Redirect to login page if not logged in
-    return; // Stop further execution
-}
     const result = await response.json();// Parse the JSON response from the server
     console.log(result.campaign_id);
     currentCampaignId = result.campaign_id;
@@ -146,6 +154,7 @@ if (response.status === 401) {
     const startResponse = await fetch(`/api/campaigns/${currentCampaignId}/start`, {
         method: 'POST'
     });
+    if (checkLogin(startResponse)) return; // Check if the user is logged in, redirect if not
     const startResult = await startResponse.json();
     dots.remove();
     addEntry(startResult.narration, 'narrator');
@@ -185,6 +194,7 @@ rollButton.addEventListener('click', async () => {
         },
         body: JSON.stringify({ reason })
     });
+    if (checkLogin(response)) return; // Check if the user is logged in, redirect if not
     const result = await response.json();
     dots.remove(); // Remove the writing dots after receiving the result
     d20Face.textContent = result.roll_result; // Display the result of the d20 roll
@@ -214,6 +224,7 @@ continueButton.addEventListener('click', async () => {
     continueScreen.classList.add('is-active');
 
     const response = await fetch('/api/campaigns');
+    if (checkLogin(response)) return; // Check if the user is logged in, redirect if not
     const results = await response.json();
 
     campaignList.innerHTML = ''; // Clear the campaign list before populating it
