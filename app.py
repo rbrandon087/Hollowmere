@@ -6,6 +6,10 @@ import os # Operating system library for environment variables and file paths
 from dotenv import load_dotenv # loads environment variables from a .env file
 load_dotenv()
 from authlib.integrations.flask_client import OAuth # OAuth library for handling authentication with external providers
+from werkzeug.middleware.proxy_fix import ProxyFix # Middleware to handle reverse proxy headers
+
+app = Flask(__name__)
+app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 
 database_url = os.getenv("DATABASE_URL") # grab the database address from .env
 conn = psycopg.connect(database_url, autocommit=True) # connect to the Postgres database with autocommit enabled
@@ -179,7 +183,6 @@ def own_campaigns(campaign_id, player_id):
         )
     return row.fetchone() is not None
 
-app = Flask(__name__)
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 oauth = OAuth(app)
