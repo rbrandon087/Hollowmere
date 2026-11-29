@@ -940,8 +940,8 @@ p { margin: 0; }
   color: var(--ash);
 }
 .roll-history li:first-child { color: var(--vellum); }
-.roll-history li.is-crit span:last-child   { color: var(--gold-hi); font-weight: 600; }
-.roll-history li.is-fumble span:last-child { color: var(--blood); font-weight: 600; }
+.roll-history li.is-crit { color: var(--gold-hi); font-weight: 600; }
+.roll-history li.is-fumble { color: var(--blood); font-weight: 600; }
 
 /* ==========================================================
    SMALL SCREENS
