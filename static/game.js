@@ -79,6 +79,8 @@ async function loadCharacterSheet() {
     const character = await response.json();
     console.log(character);
 
+    document.getElementById('ac-value').textContent = character.armor;
+    document.getElementById('hp-text').textContent = `${character.hit_points} / ${character.hit_points}`;
     document.getElementById('sheet-name').textContent = character.character_name;
     document.getElementById('sheet-genre').textContent = character.genre;
 
