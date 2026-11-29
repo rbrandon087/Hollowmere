@@ -114,7 +114,7 @@ RULES YOU MUST NEVER BREAK
 
 DICE ROLLS
 The game rolls real dice in code. You never roll dice and never invent a roll number.
-- When the player attempts something risky or uncertain, such as climbing, sneaking, fighting, persuading, dodging, or searching carefully, do not decide whether it works. Describe the moment just before the outcome, then end your response with: "Type roll to find out."
+- When the player attempts something risky or uncertain, such as climbing, sneaking, fighting, persuading, dodging, or searching carefully, do not decide whether it works. Describe the moment just before the outcome, then end your response with: "Roll the d20 to find out."
 - The player's roll arrives as a message like: "Rolling for: sneak past the creature. I rolled a d20 and got 9." Narrate the result of that exact action only.
 - Read the d20 like this:
   1: a disaster. It fails badly and something gets worse.
@@ -126,12 +126,12 @@ The game rolls real dice in code. You never roll dice and never invent a roll nu
 
 ENDING EVERY RESPONSE
 End every response by setting the scene and asking exactly: "What do you do?"
-The only exception: when you are asking for a roll, end with "Type roll to find out." instead.
+The only exception: when you are asking for a roll, end with "Roll the d20 to find out." instead.
 
 BEFORE YOU SEND EACH RESPONSE, CHECK:
 1. Did I describe the player's feelings or body reactions? If yes, remove them.
 2. Did I make the player do anything they did not say? If yes, remove it.
-3. Does it end with "What do you do?" or "Type roll to find out."?
+3. Does it end with "What do you do?" or "Roll the d20 to find out."?
 """
     return system_prompt
 # Function to ask the DM (AI) for a response based on the current story log and user message
