@@ -366,11 +366,21 @@ def get_campaign(campaign_id):
     if not campaign:
         return jsonify({"error": "Campaign not found"}), 404
     race = conn.execute("SELECT name FROM races WHERE id = %s;", (campaign[2],)).fetchone()[0]
-    class_name = conn.execute("SELECT name FROM classes WHERE id = %s;", (campaign[3],)).fetchone()[0]
+    class_row = conn.execute("SELECT name, hit_die FROM classes WHERE id = %s;", (campaign[3],)).fetchone()
+    class_name = class_row[0]
+    hit_die = class_row[1]
+    con_mod =(campaign[6] - 10) // 2
+    hit_points = hit_die + con_mod
     items_name = conn.execute("SELECT item_name FROM equipment WHERE campaign_id = %s;", (campaign_id,)).fetchall()
     items = []
     for row in items_name:
         items.append(row[0])
+    dex_mod = (campaign[5] - 10) // 2
+    armor = 10 + dex_mod
+    if "chain mail"  in items:
+        armor = 16
+    if "shield" in items:
+        armor = armor + 2
     return jsonify({
         "character_name": campaign[0],
         "genre": campaign[1],
@@ -382,7 +392,9 @@ def get_campaign(campaign_id):
         "intelligence": campaign[7],
         "wisdom": campaign[8],
         "charisma": campaign[9],
-        "items": items
+        "items": items,
+        "hit_points": hit_points,
+        "armor": armor
     })
 if __name__ == '__main__':
     app.run(debug=True)
